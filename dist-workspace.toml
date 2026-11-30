@@ -4,15 +4,15 @@
 # Read the commit to be tagged from the submodule at this path
 github-releases-submodule-path = "nushell"
 # The preferred dist version to use in CI (Cargo.toml SemVer syntax)
-cargo-dist-version = "0.34.0"
+cargo-dist-version = "0.33.0"
 # A URL to use to install `cargo-dist` (with the installer script)
-cargo-dist-url-override = "https://github.com/mkatychev/cargo-dist/releases/download/v0.34.0"
+cargo-dist-url-override = "https://github.com/mkatychev/cargo-dist/releases/download/v0.33.0"
 # CI backends to support
 ci = "github"
 # The installers to generate for each app
 installers = ["shell", "powershell"]
 # Target platforms to build apps for (Rust target-triple syntax)
-targets = ["aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc", "x86_64-apple-darwin", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "x86_64-pc-windows-msvc"]
+targets = ["aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "x86_64-pc-windows-msvc"]
 # Path that installers should place binaries in
 install-path = "CARGO_HOME"
 # Whether to install an updater program
@@ -23,6 +23,8 @@ default-features = false
 features = ["network", "rustls-tls"]
 # Build only the required packages, and individually
 precise-builds = true
+# Whether to enable GitHub Attestations
+github-attestations = true
 
 # handle linux-musl problems
 github-build-setup = "../build-setup.yml"
@@ -32,3 +34,10 @@ repository = "https://github.com/mkatychev/nushell-ci"
 # Only build the nu package, exclude all plugins
 packages = ["nu"]
 members = ["cargo:nushell"]
+
+[dist.github-action-commits]
+"actions/checkout" = "3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+"actions/upload-artifact" = "cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
+"actions/download-artifact" = "9000827ccba6bdab643e8b6fd33ac0654aef8333" # v8.0.2
+"actions/attest" = "1e69f48acb82d1966a394da916b4c1698aa569d6" # v4.2.2
+"actions/setup-node" = "949feb2413d6458794dcd2491c4babbbce0c15c1" # v7.1.0
