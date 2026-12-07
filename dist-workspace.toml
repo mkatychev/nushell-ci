@@ -4,9 +4,9 @@
 # Read the commit to be tagged from the submodule at this path
 github-releases-submodule-path = "nushell"
 # The preferred dist version to use in CI (Cargo.toml SemVer syntax)
-cargo-dist-version = "0.35.0-a"
+cargo-dist-version = "0.35.0"
 # A URL to use to install `cargo-dist` (with the installer script)
-cargo-dist-url-override = "https://github.com/mkatychev/cargo-dist/releases/download/v0.35.0-a"
+cargo-dist-url-override = "https://github.com/mkatychev/cargo-dist/releases/download/v0.35.0"
 # CI backends to support
 ci = "github"
 # The installers to generate for each app
