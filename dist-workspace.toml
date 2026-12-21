@@ -27,7 +27,7 @@ install-updater = false
 # Whether default-features should be enabled with cargo build
 default-features = false
 # Features to pass to cargo build
-features = ["network", "rustls-tls"]
+features = ["network", "rustls-tls", "plugin", "sqlite"]
 # Build only the required packages, and individually
 precise-builds = true
 # Whether to enable GitHub Attestations
